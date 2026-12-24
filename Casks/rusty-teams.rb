@@ -1,9 +1,9 @@
 cask "rusty-teams" do
-  version "0.11.7"
-  sha256 "371f77a110da659f2009fb5c2eacaec0a158fa1b247b59f28555f9a170909d83"
+  version "0.11.12"
+  sha256 "09ebe8d9072f3b9fbb4ce2c484d505309fac0e367239992bfb00ecef788210c5"
 
   url "https://github.com/hoanglong2311/rusty-teams/releases/download/v#{version}/rusty-teams-#{version}-macos-arm64.zip"
-  name "Rusty Teams"
+  name "TeamsMe"
   desc "Native Microsoft Teams chat client (community fork)"
   homepage "https://github.com/hoanglong2311/rusty-teams"
 
@@ -15,11 +15,11 @@ cask "rusty-teams" do
   depends_on arch: :arm64
   depends_on macos: :sonoma
 
-  app "Rusty Teams.app"
+  app "TeamsMe.app"
 
   postflight_steps do
     run "/usr/bin/xattr",
-        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Rusty Teams.app"],
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/TeamsMe.app"],
         must_succeed: false
   end
 
